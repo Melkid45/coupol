@@ -1,0 +1,37 @@
+@import './reset';
+html{
+    scroll-behavior: smooth;
+}
+body{
+    max-width: 1920px;
+    background: var(--white);
+    margin: 0 auto;
+    font-family: "Inter", sans-serif;
+}
+:root{
+    --black: #131C18;
+    --white: #fff;
+    --actient: #5DA130;
+    --dark-actient: #5DA130;
+    --back-actient: linear-gradient(180deg, #1D2A24 0%, #131C18 100%);
+    --arrows-back: #89898933;
+    --arows: #898989;
+
+}
+.container{
+    width: 100%;
+    margin: 0 auto;
+    max-width: 1856px;
+}
+.header__mobile{
+    display: none;
+}
+.desk{
+    display: flex !important;
+}
+.mob{
+    display: none !important;
+}
+.hidden{
+    overflow: hidden;
+}
