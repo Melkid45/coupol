@@ -159,8 +159,10 @@ catalogCards.forEach((card) => {
 
     if (preselectedOption) {
         applyCatalogSelection(card, preselectedOption)
+    } else if (options[0]) {
+        applyCatalogSelection(card, options[0])
     } else if (orderBtn) {
-        orderBtn.setAttribute('disabled', 'disabled')
+        orderBtn.removeAttribute('disabled')
     }
 
     options.forEach((button) => {
@@ -171,23 +173,9 @@ catalogCards.forEach((card) => {
 
     if (!orderBtn) return
 
-    orderBtn.addEventListener('click', function (e) {
-        if (orderBtn.hasAttribute('disabled')) {
-            e.preventDefault()
-            if (chooseText) {
-                chooseText.classList.add('error')
-            }
-            return
-        }
-
-        const selectedValue = orderBtn.dataset.selectedValue || ''
-        if (!selectedValue) {
-            e.preventDefault()
-            if (chooseText) {
-                chooseText.classList.add('error')
-            }
-            return
-        }
+    orderBtn.addEventListener('click', function () {
+        const selectedButton = card.querySelector('.catalog-choose-items button.choose') || options[0]
+        const selectedValue = orderBtn.dataset.selectedValue || (selectedButton ? getSelectedValue(selectedButton) : '')
 
         if (productNameField) {
             productNameField.value = normalizeText(productName)

@@ -721,7 +721,7 @@
 
                         .catalog-choose-items {
                             display: grid;
-                            grid-template-columns: repeat(2, 1fr);
+                            grid-template-columns: repeat(1, 1fr);
                             gap: 24px;
 
                             button {
@@ -739,7 +739,8 @@
                                 letter-spacing: 0px;
                                 color: #131C1899;
                                 transition: all 0.3s ease;
-
+                                display: grid;
+                                grid-template-columns: repeat(2, 1fr);
                                 span {
                                     padding: 13.5px 31px;
                                     background: var(--actient);
@@ -751,17 +752,10 @@
                                     letter-spacing: 0px;
                                     color: var(--white);
                                     transition: all 0.3s ease;
+                                    white-space: nowrap;
                                 }
 
-                                &.choose {
-                                    background: var(--actient);
-                                    color: var(--white);
-
-                                    span {
-                                        background: #E7E7E7;
-                                        color: var(--black);
-                                    }
-                                }
+                                
                             }
                         }
                     }
